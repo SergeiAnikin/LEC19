@@ -1,0 +1,47 @@
+#include <iostream>
+#include <windows.h>
+#include <locale>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    system("cls");
+
+    cout << "[ + ] Фигура: \"Ромб\"" << endl << endl;
+
+    int size;
+    cout << "[ + ] Размер:\t";
+    cin >> size;
+
+    if (size % 2 == 0) {
+        size++;
+        cout << "[ ! ] Размер увеличен до " << size << " для симметрии" << endl;
+    }
+
+    char texture;
+    cout << "[ + ] Текстура:\t";
+    cin >> texture;
+
+    cout << endl << "[ + ] Результат:" << endl << endl;
+
+    int center = size / 2;
+
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            if (abs(i - center) + abs(j - center) == center) {
+                cout << texture;
+            }
+            else {
+                cout << ".";
+            }
+
+            if (j < size - 1) {
+                cout << "     ";
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
